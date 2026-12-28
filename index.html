@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#15803d">
+  <meta name="description" content="SS Market — Smart Shop, Better Life.">
+  <title>SS Market | Smart Shop, Better Life</title>
+  <style>
+    :root{--green:#15803d;--green-dark:#166534;--pale:#f0fdf4;--ink:#17231b;--muted:#647067;--line:#dce8df;--white:#fff}
+    *{box-sizing:border-box}
+    body{margin:0;background:#f7faf7;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+    button,input,textarea{font:inherit}
+    button{cursor:pointer}
+    header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 12px #163b1c0a}
+    .nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{font-size:23px;font-weight:850;color:var(--green-dark);letter-spacing:-.5px}
+    .tagline{font-size:11px;color:var(--muted);margin-top:1px}
+    .nav-actions{display:flex;gap:8px;align-items:center}
+    .btn{border:0;border-radius:10px;padding:10px 14px;font-weight:700;background:var(--pale);color:var(--green-dark)}
+    .btn.primary{background:var(--green);color:#fff}
+    .btn.outline{border:1px solid var(--line);background:#fff}
+    .hero{background:linear-gradient(120deg,#14532d,#16a34a);color:white;padding:42px 18px}
+    .hero-inner{max-width:1100px;margin:auto}
+    .hero h1{font-size:clamp(27px,5vw,42px);margin:0 0 8px}
+    .hero p{margin:0 0 18px;color:#e7f8eb}
+    .hero .btn{background:white;color:var(--green-dark)}
+    main{max-width:1100px;margin:25px auto;padding:0 18px 45px}
+    .toolbar{display:flex;gap:10px;margin-bottom:18px}
+    .toolbar input{flex:1;min-width:0}
+    input,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);outline-color:var(--green)}
+    .section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 14px}
+    .section-title h2{font-size:21px;margin:0}
+    .muted{color:var(--muted);font-size:13px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+    .card{background:white;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:9px;box-shadow:0 3px 14px #163b1c08}
+    .product-img{width:100%;height:155px;object-fit:cover;border-radius:10px;background:var(--pale)}
+    .placeholder{height:155px;border-radius:10px;background:var(--pale);display:grid;place-items:center;font-size:48px}
+    .card h3{margin:0;font-size:16px}
+    .price{font-weight:800;color:var(--green-dark);font-size:17px}
+    .card .btn{width:100%;margin-top:auto}
+    .empty{background:white;border:1px dashed #b8cdbd;padding:28px;border-radius:14px;text-align:center;color:var(--muted)}
+    .panel{display:none;background:white;border:1px solid var(--line);border-radius:15px;padding:16px;margin:0 0 20px}
+    .panel.open{display:block}
+    .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+    .panel h2{margin:0;font-size:20px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .field{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+    .field label{font-size:13px;font-weight:700}
+    .wide{grid-column:1/-1}
+    .cart-row,.admin-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+    .cart-row:last-child,.admin-row:last-child{border-bottom:0}
+    .row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+    .qty{display:flex;align-items:center;gap:7px}
+    .qty button,.small-btn,.small-danger{border:0;border-radius:7px;padding:5px 9px;background:var(--pale);color:var(--green-dark);font-weight:800}
+    .small-danger{background:#fee2e2;color:#b91c1c}
+    .total{display:flex;justify-content:space-between;font-weight:850;font-size:18px;padding:15px 0}
+    .notice{background:#fffbeb;border:1px solid #f5df9b;color:#775b16;padding:10px;border-radius:9px;font-size:13px;margin-bottom:12px}
+    .status{font-size:13px;color:var(--green-dark);margin-bottom:12px;font-weight:600}
+    footer{text-align:center;padding:25px 15px;background:#edf7ef;color:#53665a;font-size:13px}
+    @media(max-width:560px){.nav{padding:11px 12px}.brand{font-size:20px}.nav-actions{gap:5px}.nav-actions .btn{padding:9px 10px;font-size:12px}.hero{padding:32px 15px}main{padding-left:13px;padding-right:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{padding:9px}.product-img,.placeholder{height:125px}.card h3{font-size:14px}.form-grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div><div class="brand">SS Market</div><div class="tagline">Smart Shop, Better Life</div></div>
+    <div class="nav-actions">
+      <button class="btn" id="cartToggle" type="button">কার্ট (<span id="cartCount">0</span>)</button>
+      <button class="btn primary" id="adminToggle" type="button">অ্যাডমিন</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1>SS Market-এ স্বাগতম</h1>
+    <p>আপনার বিশ্বস্ত অনলাইন শপ — পছন্দের পণ্য অর্ডার করুন সহজেই।</p>
+    <button class="btn" type="button" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">পণ্য দেখুন</button>
+  </div>
+</section>
+
+<main>
+  <section class="panel" id="cartPanel">
+    <div class="panel-head"><h2>আপনার শপিং কার্ট</h2></div>
+    <div id="cartItems"></div>
+    <div class="total"><span>সর্বমোট</span><span id="cartTotal">৳০</span></div>
+    <div class="field"><label for="customerName">আপনার নাম</label><input id="customerName" placeholder="নাম লিখুন"></div>
+    <div class="field"><label for="customerPhone">মোবাইল নম্বর</label><input id="customerPhone" inputmode="tel" placeholder="01XXXXXXXXX"></div>
+    <div class="field"><label for="customerAddress">ডেলিভারি ঠিকানা</label><textarea id="customerAddress" rows="2" placeholder="সম্পূর্ণ ঠিকানা লিখুন"></textarea></div>
+    <button class="btn primary" id="checkoutBtn" type="button">WhatsApp-এ অর্ডার করুন</button>
+  </section>
+
+  <section class="panel" id="adminPanel">
+    <div class="panel-head">
+      <h2>অ্যাডমিন প্যানেল</h2>
+      <button class="btn outline" id="logoutBtn" type="button" style="display:none">লগআউট</button>
+    </div>
+    <div class="status" id="syncStatus">ক্লাউড স্ট্যাটাস যাচাই হচ্ছে...</div>
+
+    <div id="loginBox">
+      <div class="notice">শুধু আপনার Supabase অ্যাডমিন ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করলে পণ্য যোগ, এডিট বা ডিলিট করা যাবে।</div>
+      <div class="form-grid">
+        <div class="field"><label for="adminEmail">অ্যাডমিন ইমেইল</label><input id="adminEmail" type="email" placeholder="admin@example.com"></div>
+        <div class="field"><label for="adminPassword">পাসওয়ার্ড</label><input id="adminPassword" type="password" placeholder="••••••••"></div>
+      </div>
+      <button class="btn primary" id="loginBtn" type="button">লগইন করুন</button>
+    </div>
+
+    <div id="adminControls" style="display:none">
+      <div class="form-grid">
+        <div class="field"><label for="adminName">পণ্যের নাম</label><input id="adminName" placeholder="যেমন: স্মার্ট ওয়াচ"></div>
+        <div class="field"><label for="adminPrice">দাম (টাকা)</label><input id="adminPrice" type="number" min="1" placeholder="যেমন: ১৫০০"></div>
+        <div class="field wide"><label for="adminImage">ছবির URL (ঐচ্ছিক)</label><input id="adminImage" placeholder="https://example.com/image.jpg"></div>
+        <div class="field wide"><label for="adminDescription">বিবরণ (ঐচ্ছিক)</label><input id="adminDescription" placeholder="পণ্যের সংক্ষিপ্ত বিবরণ"></div>
+      </div>
+      <div class="row-actions">
+        <button class="btn primary" id="addProductBtn" type="button">পণ্য যোগ করুন</button>
+        <button class="btn outline" id="cancelEditBtn" type="button" style="display:none">এডিট বাতিল</button>
+      </div>
+      <div class="section-title"><h2>পণ্য পরিচালনা</h2></div>
+      <div id="adminProducts"></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <input id="searchInput" placeholder="পণ্য খুঁজুন..." aria-label="পণ্য খুঁজুন">
+    <button class="btn outline" id="clearSearch" type="button">মুছুন</button>
+  </div>
+  <div class="section-title" id="products"><h2>আমাদের পণ্য</h2><span class="muted" id="productCount"></span></div>
+  <div class="grid" id="productGrid"></div>
+</main>
+
+<footer>
+  <strong>SS Market</strong> · Smart Shop, Better Life<br>
+  অর্ডার ও যোগাযোগ: 01617829148
+</footer>
+
+<script>
+  const WHATSAPP_NUMBER = "8801617829148";
+  const SUPABASE_URL = "https://ydnhvyuszqvvrnrtfaxo.supabase.co";
+  const SUPABASE_ANON_KEY = "sb_publishable_OWp1_pSdkopvec5IdAZFCQ_wqks5DpT";
+
+  const starterProducts = [
+    {id:1,name:"স্মার্ট ওয়াচ",price:1250,image:"",description:"দৈনন্দিন ব্যবহারের জন্য"},
+    {id:2,name:"ওয়্যারলেস ইয়ারবাড",price:950,image:"",description:"আরামদায়ক ও সহজ ব্যবহার"},
+    {id:3,name:"মোবাইল স্ট্যান্ড",price:250,image:"",description:"মজবুত ও ব্যবহার উপযোগী"}
+  ];
+
+  const hasSupabase = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.startsWith("YOUR_");
+  const sb = hasSupabase && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+  const money = n => "৳" + Number(n).toLocaleString("bn-BD");
+  const read = (key, fallback) => { try { const v=JSON.parse(localStorage.getItem(key)); return v ?? fallback; } catch { return fallback; } };
+  let products = read("ssmarket_products", starterProducts);
+  let cart = read("ssmarket_cart", []);
+  let sessionUser = null;
+  let editingId = null;
+
+  const $ = id => document.getElementById(id);
+  const saveLocal = () => {
+    localStorage.setItem("ssmarket_products", JSON.stringify(products));
+    localStorage.setItem("ssmarket_cart", JSON.stringify(cart));
+  };
+  const escapeHtml = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  function updateAuthUI(){
+    const loggedIn = Boolean(sb && sessionUser);
+    $("loginBox").style.display = sb ? (loggedIn ? "none" : "block") : "none";
+    $("adminControls").style.display = (!sb || loggedIn) ? "block" : "none";
+    $("logoutBtn").style.display = loggedIn ? "inline-block" : "none";
+    $("syncStatus").textContent = sb
+      ? (loggedIn ? `লগইন আছে: ${sessionUser.email} (ক্লাউড সিঙ্ক সক্রিয়)` : "ক্লাউড সিঙ্ক সক্রিয় — পরিচালনা করতে লগইন করুন।")
+      : "লোকাল মোড: Supabase Publishable/Anon Key বসালে সব ডিভাইসে একসাথে পণ্য দেখা যাবে।";
+  }
+
+  async function loadProducts(){
+    if(!sb){
+      renderProducts();
+      renderAdmin();
+      return;
+    }
+    const { data, error } = await sb.from("products").select("*").order("id", { ascending: false });
+    if(error){
+      $("syncStatus").textContent = "পণ্য লোড করা যায়নি: " + error.message;
+      renderProducts();
+      renderAdmin();
+      return;
+    }
+    products = data || [];
+    saveLocal();
+    renderProducts();
+    renderAdmin();
+  }
+
+  function renderProducts(){
+    const q=$("searchInput").value.trim().toLowerCase();
+    const list=products.filter(p=>(p.name+" "+(p.description||"")).toLowerCase().includes(q));
+    $("productCount").textContent=list.length+"টি পণ্য";
+    $("productGrid").innerHTML=list.length?list.map(p=>`
+      <article class="card">
+        ${p.image?`<img class="product-img" src="${escapeHtml(p.image)}" alt="${escapeHtml(p.name)}" onerror="this.outerHTML='<div class=&quot;placeholder&quot;>🛍️</div>'">`:`<div class="placeholder">🛍️</div>`}
+        <h3>${escapeHtml(p.name)}</h3>
+        <div class="muted">${escapeHtml(p.description||"")}</div>
+        <div class="price">${money(p.price)}</div>
+        <button class="btn primary" type="button" onclick="addToCart(${p.id})">কার্টে যোগ করুন</button>
+      </article>`).join(""):`<div class="empty" style="grid-column:1/-1">কোনো পণ্য পাওয়া যায়নি।</div>`;
+  }
+
+  function renderCart(){
+    const count=cart.reduce((s,x)=>s+x.qty,0);
+    $("cartCount").textContent=count;
+    $("cartItems").innerHTML=cart.length?cart.map(x=>`
+      <div class="cart-row"><div><strong>${escapeHtml(x.name)}</strong><div class="muted">${money(x.price)} ×${x.qty}</div></div>
+      <div class="qty"><button type="button" onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button type="button" onclick="changeQty(${x.id},1)">+</button></div></div>`).join(""):`<div class="empty">আপনার কার্ট খালি।</div>`;
+    $("cartTotal").textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0));
+    saveLocal();
+  }
+
+  function addToCart(id){
+    const p=products.find(x=>x.id===id); if(!p)return;
+    const item=cart.find(x=>x.id===id);
+    if(item)item.qty++;else cart.push({id:p.id,name:p.name,price:Number(p.price),qty:1});
+    renderCart(); $("cartPanel").classList.add("open");
+  }
+
+  function changeQty(id,delta){
+    const item=cart.find(x=>x.id===id);if(!item)return;
+    item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+    renderCart();
+  }
+
+  function resetAdminForm(){
+    editingId = null;
+    ["adminName","adminPrice","adminImage","adminDescription"].forEach(id=>$(id).value="");
+    $("addProductBtn").textContent = "পণ্য যোগ করুন";
+    $("cancelEditBtn").style.display = "none";
+  }
+
+  function startEditProduct(id){
+    const p = products.find(x=>x.id===id); if(!p) return;
+    editingId = id;
+    $("adminName").value = p.name;
+    $("adminPrice").value = p.price;
+    $("adminImage").value = p.image || "";
+    $("adminDescription").value = p.description || "";
+    $("addProductBtn").textContent = "আপডেট সংরক্ষণ করুন";
+    $("cancelEditBtn").style.display = "inline-block";
+    $("adminPanel").scrollIntoView({behavior:"smooth"});
+  }
+
+  function renderAdmin(){
+    $("adminProducts").innerHTML=products.length?products.map(p=>`
+      <div class="admin-row">
+        <span><strong>${escapeHtml(p.name)}</strong><br><small class="muted">${money(p.price)}</small></span>
+        <div class="row-actions">
+          <button class="small-btn" type="button" onclick="startEditProduct(${p.id})">এডিট</button>
+          <button class="small-danger" type="button" onclick="deleteProduct(${p.id})">মুছুন</button>
+        </div>
+      </div>`).join(""):`<div class="empty">এখনো কোনো পণ্য নেই।</div>`;
+  }
+
+  async function deleteProduct(id){
+    if(sb && !sessionUser){alert("আগে লগইন করুন।");return;}
+    if(!confirm("এই পণ্যটি মুছে ফেলবেন?"))return;
+    if(sb){
+      const { error } = await sb.from("products").delete().eq("id", id);
+      if(error){alert("মুছতে সমস্যা হয়েছে: " + error.message);return;}
+      if(editingId===id) resetAdminForm();
+      await loadProducts();
+    } else {
+      products=products.filter(p=>p.id!==id);
+      if(editingId===id) resetAdminForm();
+      saveLocal();renderProducts();renderAdmin();
+    }
+    cart=cart.filter(p=>p.id!==id);
+    renderCart();
+  }
+
+  $("cartToggle").addEventListener("click",()=>$("cartPanel").classList.toggle("open"));
+  $("adminToggle").addEventListener("click",()=>{$("adminPanel").classList.toggle("open");updateAuthUI();});
+  $("cancelEditBtn").addEventListener("click",resetAdminForm);
+  $("searchInput").addEventListener("input",renderProducts);
+  $("clearSearch").addEventListener("click",()=>{$("searchInput").value="";renderProducts();});
+
+  $("loginBtn").addEventListener("click",async()=>{
+    if(!sb) return;
+    const email=$("adminEmail").value.trim(), password=$("adminPassword").value;
+    if(!email||!password){alert("ইমেইল ও পাসওয়ার্ড দিন।");return;}
+    const { data, error } = await sb.auth.signInWithPassword({ email, password });
+    if(error){alert("লগইন ব্যর্থ: " + error.message);return;}
+    sessionUser = data.user;
+    $("adminPassword").value = "";
+    updateAuthUI();
+    await loadProducts();
+  });
+
+  $("logoutBtn").addEventListener("click",async()=>{
+    if(!sb) return;
+    await sb.auth.signOut();
+    sessionUser = null;
+    resetAdminForm();
+    updateAuthUI();
+  });
+
+  $("addProductBtn").addEventListener("click",async()=>{
+    if(sb && !sessionUser){alert("আগে লগইন করুন।");return;}
+    const name=$("adminName").value.trim(),price=Number($("adminPrice").value);
+    if(!name||!Number.isFinite(price)||price<=0){alert("পণ্যের নাম ও সঠিক দাম লিখুন।");return;}
+    const payload = {name,price,image:$("adminImage").value.trim(),description:$("adminDescription").value.trim()};
+    if(sb){
+      const res = editingId !== null
+        ? await sb.from("products").update(payload).eq("id", editingId)
+        : await sb.from("products").insert([payload]);
+      if(res.error){alert("সংরক্ষণ ব্যর্থ: " + res.error.message);return;}
+      alert(editingId !== null ? "পণ্য আপডেট হয়েছে।" : "পণ্য যোগ হয়েছে।");
+      resetAdminForm();
+      await loadProducts();
+    } else {
+      if(editingId !== null){
+        products = products.map(p => p.id === editingId ? {...p, ...payload} : p);
+        alert("পণ্য আপডেট হয়েছে।");
+      } else {
+        products.unshift({id:Date.now(),...payload});
+        alert("পণ্য যোগ হয়েছে।");
+      }
+      resetAdminForm();
+      saveLocal();renderProducts();renderAdmin();
+    }
+  });
+
+  $("checkoutBtn").addEventListener("click",()=>{
+    if(!cart.length){alert("আপনার কার্ট খালি।");return;}
+    const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),address=$("customerAddress").value.trim();
+    if(!name||!phone||!address){alert("নাম, মোবাইল নম্বর ও ঠিকানা পূরণ করুন।");return;}
+    const lines=cart.map((x,i)=>`${i+1}. ${x.name} —${x.qty}টি × ${money(x.price)} =${money(x.qty*x.price)}`);
+    const total=cart.reduce((s,x)=>s+x.qty*x.price,0);
+    const msg=`নতুন অর্ডার — SS Market\n\nক্রেতার নাম: ${name}\nমোবাইল:
