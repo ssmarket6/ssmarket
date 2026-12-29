@@ -289,7 +289,7 @@ function changeQty(id, d) {
   }
 
   function startEditProduct(id) {
-    const p = products.find(x => x.id === id);
+ const p = products.find(x => String(x.id) === String(id)); 
     if (!p) return;
     editingId = id;
     $("adminName").value = p.name;
