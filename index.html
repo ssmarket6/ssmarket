@@ -260,22 +260,24 @@
     try { localStorage.setItem("ssmarket_cart", JSON.stringify(cart)); } catch {}
   }
 
-  function addToCart(id) {
-    const p = products.find(x => x.id === id);
-    if (!p) return;
-    const item = cart.find(x => x.id === id);
-    if (item) item.qty++; else cart.push({ id: p.id, name: p.name, price: Number(p.price), qty: 1 });
-    renderCart();
-    $("cartPanel").classList.add("open");
-  }
+function addToCart(id) {
+  const p = products.find(x => String(x.id) === String(id));
+  if (!p) return;
+  const pid = String(p.id);
+  const it = cart.find(x => String(x.id) === pid);
+  if (it) it.qty += 1;
+  else cart.push({ id: p.id, name: p.name, price: Number(p.price) || 0, qty: 1 });
+  renderCart();
+  $("cartPanel")?.classList.add("open");
+}
 
-  function changeQty(id, delta) {
-    const item = cart.find(x => x.id === id);
-    if (!item) return;
-    item.qty += delta;
-    if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
-    renderCart();
-  }
+function changeQty(id, d) {
+  const it = cart.find(x => String(x.id) === String(id));
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) cart = cart.filter(x => String(x.id) !== String(id));
+  renderCart();
+}
 
   function resetAdminForm() {
     editingId = null;
